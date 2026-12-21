@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  var l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang"); if (l === "fr") document.documentElement.lang = "fr"; } catch (e) {}</script>
 <style>
   :root{
     --bg:#fbfaf7; --surface:#ffffff; --text:#1d1f23; --muted:#5d636e; --line:#e6e3dc;
@@ -48,8 +49,11 @@
   .icon-btn{background:none; border:1px solid rgba(255,255,255,.18); color:var(--night-ink); border-radius:8px; width:36px; height:36px;
     display:grid; place-items:center; cursor:pointer}
   .icon-btn:hover{border-color:rgba(255,255,255,.45)}
+  .lang-btn{width:auto; min-width:36px; padding:0 9px; font:600 .78rem/1 var(--sans); letter-spacing:.06em}
   .menu-btn{display:none}
-  @media (max-width:760px){
+  /* medium screens: a tighter menu bar so the longer French menu still fits */
+  @media (max-width:1080px){ nav ul{gap:14px} nav a{font-size:.86rem} }
+  @media (max-width:860px){
     .menu-btn{display:grid}
     nav ul{display:none; position:absolute; top:60px; left:0; right:0; flex-direction:column; gap:0;
       background:var(--night); border-bottom:1px solid var(--night-line); padding:8px 20px}
@@ -105,6 +109,8 @@
   section.block{padding:64px 0; border-bottom:1px solid var(--line)}
   h2{font-family:var(--serif); font-size:1.9rem; margin:0 0 8px}
   .lead{color:var(--muted); margin:0 0 32px; max-width:640px}
+  #pub-lead{max-width:none}
+  #pub-lead a{white-space:nowrap}
   .about-grid{display:grid; grid-template-columns:1.5fr 1fr; gap:48px}
   .about-grid p{margin:0 0 16px}
   #about-text p{font-family:var(--serif); font-size:1.1rem; line-height:1.7}
@@ -147,6 +153,7 @@
   .pub .venue{font-size:.92rem; font-style:italic; margin:2px 0 0}
   .pub .note{font-size:.88rem; color:var(--muted); margin:6px 0 0; padding-left:10px; border-left:2px solid var(--accent-soft)}
   .pub .links{display:flex; gap:12px; margin-top:6px; font-size:.85rem; font-weight:500}
+  .pub .cites{color:var(--muted); font-weight:400}
   .badge{display:inline-block; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; background:var(--accent-soft);
     color:var(--accent); padding:2px 8px; border-radius:6px; margin-left:8px; vertical-align:2px; font-family:var(--sans)}
   .pub.talk{grid-template-columns:84px 1fr}
@@ -218,123 +225,177 @@
 /* ==========================================================================
    ✏️  EDIT YOUR CONTENT HERE — everything on the page comes from this block.
    Leave a field as "" (or an empty list []) to hide it.
+   🌍  The page has an English and a French version (button "FR" / "EN" in the menu bar).
+   Text written { en: "…", fr: "…" } has one version per language; a plain "…" is used
+   as is in both (paper titles, names). Dates, places and badges of talks and papers are
+   put into French automatically (see TEXT further down).
    ========================================================================== */
 const SITE = {
   name: "Antoine Rocher",
   shortName: "Antoine Rocher",       // shown top-left in the menu bar
-  role: "Cosmologist · Postdoctoral Researcher at LASTRO",
-  institution: "EPFL · Lausanne, Switzerland",
-  tagline: "I study the large-scale structure of the Universe and how galaxies trace dark matter, to test ΛCDM and look for new physics with DESI, 4MOST and the next generation of spectroscopic surveys.",
+  role: { en: "Cosmologist · Postdoctoral Researcher at LASTRO",
+          fr: "Cosmologiste · Chercheur postdoctoral au LASTRO" },
+  institution: { en: "EPFL · Lausanne, Switzerland", fr: "EPFL · Lausanne, Suisse" },
+  tagline: { en: "I study the large-scale structure of the Universe and how galaxies trace dark matter, to test ΛCDM and look for new physics with DESI, 4MOST and the next generation of spectroscopic surveys.",
+             fr: "J’étudie les structures à grande échelle de l’Univers et la manière dont les galaxies tracent la matière noire, afin de tester le modèle ΛCDM et de rechercher des traces de potentielles nouvelles physiques avec DESI, 4MOST et la prochaine génération de relevés spectroscopiques." },
   photo: "img/photo.jpg",            // put your picture here; falls back to initials if missing
   cv: "",                            // your CV, e.g. "files/CV.pdf"; "" hides the button
   email: "antoine.rocher [at] epfl.ch",  // written this way to reduce spam
 
-  about: [
+  about: { en: [
     "I am a cosmologist working on the large-scale structure of the Universe. My research focuses on the connection between galaxies and the dark matter field to test the standard cosmological model, ΛCDM, and to search for signs of new physics.",
     "I analyse data from large galaxy redshift surveys, in particular the Dark Energy Spectroscopic Instrument (DESI), and compare them with models built on numerical simulations. To get the most out of these data, I develop Bayesian inference and simulation-based inference methods. I develop the HODDIES package, a galaxy–halo connection used within DESI and 4MOST.",
     "Since 2024 I have been a scientific collaborator (postdoc) at EPFL, where I lead the preparation and the survey validation of the 4MOST cosmology survey. I am also involved in the preparation of next-generation spectroscopic cosmological surveys, in their design and science objectives, especially for the MUltiplexed Survey Telescope (MUST) and the Wide-field Spectroscopic Telescope (WST). I am currently chair of the target selection and survey design working group in WST. In addition, I am involved in teaching and mentoring Master's and PhD students at EPFL. I did my PhD at CEA Saclay – Université Paris-Saclay (2020–2023), working on the galaxy–halo connection of emission-line galaxies in DESI."
-  ],
+  ], fr: [
+    "Chercheur postdoctoral en cosmologie, je travaille sur les structures à grande échelle de l’Univers. Mes recherches portent sur le lien entre les galaxies et le champ de matière noire, afin de tester le modèle cosmologique standard, ΛCDM, et de rechercher les signes d’une nouvelle physique.",
+    "J’analyse les données de grands relevés spectroscopiques de galaxies, en particulier celles du Dark Energy Spectroscopic Instrument (DESI), et je les confronte à des modèles construits à partir de simulations numériques. Pour exploiter au mieux ces données, je développe des méthodes d’inférence bayésienne et d’inférence fondée sur les simulations. Je développe également HODDIES, un code de modélisation de la connexion galaxie–halo utilisé dans DESI et 4MOST.",
+    "Depuis 2024, je suis collaborateur scientifique (postdoc) à l’EPFL, où je dirige la préparation et la validation scientifique du relevé cosmologique de 4MOST. Je participe aussi à la préparation des relevés spectroscopiques cosmologiques de prochaine génération, de leur conception à la définition de leurs objectifs scientifiques, en particulier pour le MUltiplexed Survey Telescope (MUST) et le Wide-field Spectroscopic Telescope (WST). Je dirige actuellement le groupe de travail de WST consacré à la sélection des cibles et à la conception du relevé. J’enseigne par ailleurs à l’EPFL, où j’encadre des étudiants de master et des doctorants. J’ai effectué ma thèse au CEA Saclay – Université Paris-Saclay (2020–2023), sur la connexion galaxie–halo des galaxies à raies d’émission dans DESI."
+  ] },
   facts: {
-    "Current position": "Scientific Collaborator (Postdoc), LASTRO, EPFL",
-    "Research impact": "41 publications · 4,500+ citations",
-    "Collaborations": "DESI (builder status) · 4MOST · WST · MUST",
-    "Education": [
+    "Current position": { en: "Scientific Collaborator (Postdoc), LASTRO, EPFL",
+                          fr: "Collaborateur scientifique (postdoc), LASTRO, EPFL" },
+    // {papers} = papers in the list below, {citations} = total citations on INSPIRE, both updated every week
+    "Research impact": { en: "{papers} publications · {citations}+ citations (INSPIRE)",
+                         fr: "{papers} publications · plus de {citations} citations (INSPIRE)" },
+    "Collaborations": { en: "DESI (builder status) · 4MOST · WST · MUST",
+                        fr: "DESI (statut de « builder ») · 4MOST · WST · MUST" },
+    "Education": { en: [
       "2023 — PhD, Cosmology & Astroparticles, CEA Saclay – Université Paris-Saclay",
       "2019 — MSc Physics (Astrophysics), Université Claude Bernard Lyon 1"
-    ],
-    "Interests": ["Large-scale structure of the Universe", "Galaxy clustering", "Galaxy–halo connection", "HOD modelling", "Spectroscopic surveys", "Simulation-based inference", "Machine learning"]
+    ], fr: [
+      "2023 — Doctorat en cosmologie et astroparticules, CEA Saclay – Université Paris-Saclay",
+      "2019 — Master de physique, parcours astrophysique, Université Claude Bernard Lyon 1"
+    ] },
+    "Interests": { en: ["Large-scale structure of the Universe", "Galaxy clustering", "Galaxy–halo connection", "HOD modelling", "Spectroscopic surveys", "Simulation-based inference", "Machine learning"],
+                   fr: ["Structures à grande échelle de l’Univers", "Regroupement des galaxies (clustering)", "Connexion galaxie–halo", "Modélisation HOD", "Relevés spectroscopiques", "Inférence fondée sur les simulations", "Apprentissage automatique"] }
   },
 
   research: [
-    { title: "Galaxy–halo connection",
-      text: "Modelling how galaxies populate dark matter halos with Halo Occupation Distribution models. I develop HODDIES, a fast code that builds galaxy mocks from any N-body simulation in seconds and fits HOD models to clustering and lensing data, including assembly bias, velocity bias and non-Poisson satellite statistics.",
-      image: "img/galaxy-halo-connection.svg", imageLink: "img/galaxy-halo-connection.svg",
-      alt: "Scheme of the galaxy–halo connection: halos of increasing mass host a central galaxy and more satellites, following the halo occupation distribution",
-      link: "https://github.com/antoine-rocher/HODDIES", linkLabel: "HODDIES on GitHub" },
-    { title: "Cosmology with DESI",
-      text: "Measuring and modelling galaxy clustering in DESI, with a focus on emission-line galaxies: small-scale clustering, the first observational test of halo assembly bias in ELGs, high-fidelity mocks for DR2, and quantifying modelling and spectroscopic systematics in the BAO and full-shape analyses.",
-      image: "img/desi-map.jpg", alt: "DESI's 3D map of the Universe shown above the Mayall Telescope at Kitt Peak",
-      credit: "DESI year-one data above the Mayall Telescope. Credit: DESI Collaboration/KPNO/NOIRLab/NSF/AURA/P. Horálek/R. Proctor",
-      link: "https://www.desi.lbl.gov/", linkLabel: "Visit the DESI website" },
-    { title: "The 4MOST Cosmology Redshift Survey",
-      text: "Leading the scientific preparation and survey validation of the 4MOST cosmology survey: target selection of bright galaxies and luminous red galaxies, sample purity, correction of selection biases, and clustering of the target catalogues.",
-      image: "img/4most-first-light.jpg", alt: "4MOST first-light field around the Sculptor Galaxy, with fibre positions and two example spectra",
-      credit: "4MOST first light around NGC 253 and NGC 288. Credit: AIP/R. de Jong, CRAL/J.-K. Krogager, background: Harshwardhan Pathak/Telescope Live",
-      link: "https://www.4most.eu/cms/home/", linkLabel: "Visit the 4MOST website" },
-    { title: "Designing Stage-V surveys: WST & MUST",
-      text: "As chair of WST's target selection and survey design group, I work on how to select high-redshift targets and design future spectroscopic surveys so that instrumental choices translate into the best possible cosmological constraints.",
+    { title: { en: "Galaxy–halo connection", fr: "Connexion galaxie–halo" },
+      text: { en: "Modelling how galaxies populate dark matter halos with Halo Occupation Distribution models. I develop HODDIES, a fast code that builds galaxy mocks from any N-body simulation in seconds and fits HOD models to clustering and lensing data, including assembly bias, velocity bias and non-Poisson satellite statistics.",
+              fr: "Je modélise la façon dont les galaxies peuplent les halos de matière noire à l’aide de modèles de distribution d’occupation des halos (HOD). Je développe HODDIES, un code rapide qui construit en quelques secondes des catalogues simulés de galaxies à partir de n’importe quelle simulation à N corps et ajuste les modèles HOD aux mesures de regroupement (clustering) et de lentillage gravitationnel, en tenant compte du biais d’assemblage, du biais de vitesse et d’une statistique non poissonienne des satellites." },
+      image: { en: "img/galaxy-halo-connection.svg", fr: "img/galaxy-halo-connection-fr.svg" },
+      imageLink: { en: "img/galaxy-halo-connection.svg", fr: "img/galaxy-halo-connection-fr.svg" },
+      alt: { en: "Scheme of the galaxy–halo connection: halos of increasing mass host a central galaxy and more satellites, following the halo occupation distribution",
+             fr: "Schéma de la connexion galaxie–halo : des halos de masse croissante abritent une galaxie centrale et un nombre croissant de satellites, selon la distribution d’occupation des halos" },
+      links: [ { label: { en: "HODDIES on GitHub", fr: "HODDIES sur GitHub" }, url: "https://github.com/antoine-rocher/HODDIES" },
+               { label: { en: "View the HOD sketch", fr: "Voir le schéma HOD" }, url: { en: "img/galaxy-halo-connection.svg", fr: "img/galaxy-halo-connection-fr.svg" } } ] },
+    { title: { en: "Cosmology with DESI", fr: "Cosmologie avec DESI" },
+      text: { en: "Measuring and modelling galaxy clustering in DESI, with a focus on emission-line galaxies: small-scale clustering, the first observational test of halo assembly bias in ELGs, high-fidelity mocks for DR2, and quantifying modelling and spectroscopic systematics in the BAO and full-shape analyses.",
+              fr: "Je mesure et modélise le regroupement des galaxies dans DESI, en particulier celui des galaxies à raies d’émission (ELG) : regroupement aux petites échelles, premier test observationnel du biais d’assemblage des halos pour les ELG, catalogues simulés de haute fidélité pour la DR2, et quantification des systématiques de modélisation et spectroscopiques dans les analyses BAO et de forme complète (full-shape)." },
+      image: "img/desi-map.jpg",
+      alt: { en: "DESI's 3D map of the Universe shown above the Mayall Telescope at Kitt Peak",
+             fr: "La carte 3D de l’Univers réalisée par DESI, au-dessus du télescope Mayall à Kitt Peak" },
+      credit: { en: "DESI year-one data above the Mayall Telescope. Credit: DESI Collaboration/KPNO/NOIRLab/NSF/AURA/P. Horálek/R. Proctor",
+                fr: "Données de la première année de DESI au-dessus du télescope Mayall. Crédit : DESI Collaboration/KPNO/NOIRLab/NSF/AURA/P. Horálek/R. Proctor" },
+      link: "https://www.desi.lbl.gov/", linkLabel: { en: "Visit the DESI website", fr: "Visiter le site de DESI" } },
+    { title: { en: "The 4MOST Cosmology Redshift Survey", fr: "Le relevé cosmologique de 4MOST" },
+      text: { en: "Leading the scientific preparation and survey validation of the 4MOST cosmology survey: target selection of bright galaxies and luminous red galaxies, sample purity, correction of selection biases, and clustering of the target catalogues.",
+              fr: "Je dirige la préparation scientifique et la validation du relevé cosmologique de 4MOST (4MOST Cosmology Redshift Survey) : sélection des galaxies brillantes et des galaxies rouges lumineuses, pureté des échantillons, correction des biais de sélection et regroupement des catalogues de cibles." },
+      image: "img/4most-first-light.jpg",
+      alt: { en: "4MOST first-light field around the Sculptor Galaxy, with fibre positions and two example spectra",
+             fr: "Champ de première lumière de 4MOST autour de la galaxie du Sculpteur, avec la position des fibres et deux exemples de spectres" },
+      credit: { en: "4MOST first light around NGC 253 and NGC 288. Credit: AIP/R. de Jong, CRAL/J.-K. Krogager, background: Harshwardhan Pathak/Telescope Live",
+                fr: "Première lumière de 4MOST autour de NGC 253 et NGC 288. Crédit : AIP/R. de Jong, CRAL/J.-K. Krogager, arrière-plan : Harshwardhan Pathak/Telescope Live" },
+      link: "https://www.4most.eu/cms/home/", linkLabel: { en: "Visit the 4MOST website", fr: "Visiter le site de 4MOST" } },
+    { title: { en: "Designing Stage-V surveys: WST & MUST", fr: "Concevoir les relevés de Stage V : WST et MUST" },
+      text: { en: "As chair of WST's target selection and survey design group, I work on how to select high-redshift targets and design future spectroscopic surveys so that instrumental choices translate into the best possible cosmological constraints.",
+              fr: "À la tête du groupe de travail de WST consacré à la sélection des cibles et à la conception du relevé, j’étudie comment sélectionner les cibles à grand redshift et concevoir les futurs relevés spectroscopiques, pour que les choix instrumentaux se traduisent par les meilleures contraintes cosmologiques possibles." },
       image: "img/wst-survey.jpg", fit: "contain",
-      alt: "Survey wedge showing the redshift range covered by WST tracers, from bright galaxies to Lyman-alpha emitters, out to the cosmic microwave background",
-      links: [ { label: "Visit the WST website", url: "https://wstelescope.eu/" },
-               { label: "Visit the MUST website", url: "https://must.astro.tsinghua.edu.cn/en" } ] },
-    { title: "Simulation-based inference & machine learning",
-      text: "Developing inference methods that make the most of the data, from Gaussian-process fitting and neural-network emulators to normalizing flows for photometric redshifts. As a member of DESI's Alternative Clustering Methods (ACM) group, I work on the marked power spectrum, a new statistic to probe modified gravity.",
+      alt: { en: "Survey wedge showing the redshift range covered by WST tracers, from bright galaxies to Lyman-alpha emitters, out to the cosmic microwave background",
+             fr: "Coupe du relevé montrant l’intervalle de redshift couvert par les traceurs de WST, des galaxies brillantes aux émetteurs Lyman-alpha, jusqu’au fond diffus cosmologique" },
+      links: [ { label: { en: "Visit the WST website", fr: "Visiter le site de WST" }, url: "https://wstelescope.eu/" },
+               { label: { en: "Visit the MUST website", fr: "Visiter le site de MUST" }, url: "https://must.astro.tsinghua.edu.cn/en" } ] },
+    { title: { en: "Simulation-based inference & machine learning", fr: "Inférence fondée sur les simulations et apprentissage automatique" },
+      text: { en: "Developing inference methods that make the most of the data, from Gaussian-process fitting and neural-network emulators to normalizing flows for photometric redshifts. As a member of DESI's Alternative Clustering Methods (ACM) group, I work on the marked power spectrum, a new statistic to probe modified gravity.",
+              fr: "Je développe des méthodes d’inférence qui exploitent au mieux les données, de l’ajustement par processus gaussiens et des émulateurs par réseaux de neurones jusqu’aux flots normalisants pour les redshifts photométriques. Membre du groupe Alternative Clustering Methods (ACM) de DESI, je travaille sur le spectre de puissance marqué, une nouvelle statistique pour tester la gravité modifiée." },
       image: "img/sbi-ml.jpg", fit: "contain", imageLink: "img/sbi-ml.jpg",
-      alt: "Simulation-based inference pipeline: forward-modelled galaxy surveys compressed with a convolutional neural network, a normalizing flow, and the resulting cosmological constraints",
-      credit: "Figure adapted from SimBIG (Hahn et al. 2023; Lemos et al. 2024)",
-      link: "https://acm.readthedocs.io/en/latest/pipeline/overview.html", linkLabel: "The ACM pipeline" }
+      alt: { en: "Simulation-based inference pipeline: forward-modelled galaxy surveys compressed with a convolutional neural network, a normalizing flow, and the resulting cosmological constraints",
+             fr: "Chaîne d’inférence fondée sur les simulations : relevés de galaxies simulés, compressés par un réseau de neurones convolutif puis analysés par un flot normalisant, et contraintes cosmologiques obtenues" },
+      credit: { en: "Figure adapted from SimBIG (Hahn et al. 2023; Lemos et al. 2024)",
+                fr: "Figure adaptée de SimBIG (Hahn et al. 2023 ; Lemos et al. 2024)" },
+      link: "https://acm.readthedocs.io/en/latest/pipeline/overview.html", linkLabel: { en: "The ACM pipeline", fr: "La chaîne d’analyse ACM" } }
   ],
 
   // Publications. `selected: true` → shown under "Selected". `status` → small badge (e.g. "submitted").
+  // `selected: 1`, `selected: 2`… → its place under "Selected" (papers with `selected: true` come after, newest first).
   // "Major contributions" lists papers where `highlightAuthor` is among the first three authors
   // (add `major: true` or `major: false` to override). `note` → short line describing your role.
   highlightAuthor: "A. Rocher",
+  // Every week a GitHub Action reads INSPIRE (data/publications.json): new papers are added to "All",
+  // each paper gets its citation count, and submitted papers get their journal once published.
+  // To keep a paper out of the list, put its arXiv number here, e.g. ["2501.01234"].
+  autoExclude: [],
   publications: [
-    { year: 2026, status: "accepted", title: "Exploring non-Poisson satellite occupation in HOD models and its impact on 2- and 3-point galaxy clustering",
-      authors: "A. Rocher", venue: "Accepted in Journal of Cosmology and Astroparticle Physics",
-      note: "Built a Conway–Maxwell–Poisson model to test the Poisson assumption for satellite galaxies and its impact on 2- and 3-point clustering.",
-      links: { arXiv: "https://arxiv.org/abs/2605.28644" }, selected: true },
+    { year: 2026, title: "Exploring non-Poisson satellite occupation in HOD models and its impact on 2- and 3-point galaxy clustering",
+      authors: "A. Rocher", venue: "Journal of Cosmology and Astroparticle Physics, 12, 002",
+      note: { en: "Built a Conway–Maxwell–Poisson model to test the Poisson assumption for satellite galaxies and its impact on 2- and 3-point clustering.",
+              fr: "Construction d’un modèle de Conway–Maxwell–Poisson pour tester l’hypothèse d’une distribution poissonienne des satellites et mesurer son impact sur le regroupement à 2 et 3 points." },
+      links: { Journal: "https://iopscience.iop.org/article/10.1088/786520261009185512", arXiv: "https://arxiv.org/abs/2605.28644" }, selected: 2 },
     { year: 2026, status: "in prep.", title: "HODDIES: Dressing up halos with galaxies – an efficient HOD code for Stage-IV cosmological surveys",
       authors: "A. Rocher", venue: "In preparation for Journal of Cosmology and Astroparticle Physics",
-      note: "Designed a fast, flexible code to generate HOD mocks from any N-body simulation and fit them to clustering and lensing data.",
+      note: { en: "Designed a fast, flexible code to generate HOD mocks from any N-body simulation and fit them to clustering and lensing data.",
+              fr: "Conception d’un code rapide et flexible qui génère des catalogues simulés HOD à partir de n’importe quelle simulation à N corps et les ajuste aux mesures de regroupement et de lentillage." },
       links: { Code: "https://github.com/antoine-rocher/HODDIES" } },
     { year: 2026, status: "in prep.", title: "AbacusHF: A High-Fidelity AbacusSummit HOD Mock Suite for DESI DR2",
       authors: "H. Zhang, A. Rocher, et al.", venue: "In preparation for Journal of Cosmology and Astroparticle Physics",
-      note: "Tracer-specific HOD mocks for all DESI DR2 tracers, used to validate the collaboration's clustering pipelines.",
+      note: { en: "Tracer-specific HOD mocks for all DESI DR2 tracers, used to validate the collaboration's clustering pipelines.",
+              fr: "Catalogues simulés HOD propres à chaque traceur de DESI DR2, utilisés pour valider les chaînes d’analyse du regroupement de la collaboration." },
       links: {} },
-    { year: 2026, status: "submitted", selected: true, title: "Beyond Point Photo-z Estimates: Normalizing Flows for Tomographic N(z) Reconstruction with DESI DR1",
+    { year: 2026, status: "submitted", selected: 5, title: "Beyond Point Photo-z Estimates: Normalizing Flows for Tomographic N(z) Reconstruction with DESI DR1",
       authors: "Z. Chen, A. Rocher, K. C. Chan, J.-P. Kneib", venue: "Submitted to Monthly Notices of the Royal Astronomical Society",
-      note: "Normalizing flows trained on DESI DR1 to reconstruct tomographic redshift distributions from full photo-z PDFs.",
+      note: { en: "Normalizing flows trained on DESI DR1 to reconstruct tomographic redshift distributions from full photo-z PDFs.",
+              fr: "Flots normalisants entraînés sur DESI DR1 pour reconstruire les distributions tomographiques en redshift à partir des densités de probabilité complètes des redshifts photométriques." },
       links: { arXiv: "https://arxiv.org/abs/2611.00121" } },
-    { year: 2026, status: "submitted", selected: true, title: "Targeting the future of spectroscopic galaxy surveys: A cosmological study case with the Wide-field Spectroscopic Telescope",
+    { year: 2026, status: "submitted", selected: 3, title: "Targeting the future of spectroscopic galaxy surveys: A cosmological study case with the Wide-field Spectroscopic Telescope",
       authors: "C. Payerne, A. Rocher, A. Verdier, et al.", venue: "Submitted to Monthly Notices of the Royal Astronomical Society",
-      note: "An optimisation framework linking target selection and survey design to cosmological constraints for Stage-V surveys.",
+      note: { en: "An optimisation framework linking target selection and survey design to cosmological constraints for Stage-V surveys.",
+              fr: "Un cadre d’optimisation reliant la sélection des cibles et la conception du relevé aux contraintes cosmologiques, pour les relevés de cinquième génération (Stage V)." },
       links: { arXiv: "https://arxiv.org/abs/2611.02828" } },
     { year: 2026, title: "The Impact of Spectroscopic Redshift Errors on Cosmological Measurements",
       authors: "S. He, J. Yu, A. Rocher, et al.", venue: "Journal of Cosmology and Astroparticle Physics",
-      note: "Modelled redshift errors in simulations; supervised the project.",
+      note: { en: "Modelled redshift errors in simulations; supervised the project.",
+              fr: "Modélisation des erreurs de redshift dans les simulations ; encadrement du projet." },
       links: { Journal: "https://doi.org/10.1088/1475-7516/2026/02/040", arXiv: "https://arxiv.org/abs/2508.21182" } },
     { year: 2026, title: "The 4MOST-Cosmology Redshift Survey: target selection of bright galaxies and luminous red galaxies",
       authors: "A. Verdier, A. Rocher, B. Bandi, J. Richard, B. F. Roukema, J. Loveday, E. Tempel, M. Bilicki, J.-P. Kneib, M. Guitton", venue: "Monthly Notices of the Royal Astronomical Society, 545, staf2116",
-      note: "Designed the bright-galaxy selection, estimated sample purity and corrected selection biases; supervised the project.",
-      links: { Journal: "https://doi.org/10.1093/mnras/staf2116", arXiv: "https://arxiv.org/abs/2508.07311" }, selected: true },
+      note: { en: "Designed the bright-galaxy selection, estimated sample purity and corrected selection biases; supervised the project.",
+              fr: "Conception de la sélection des galaxies brillantes, estimation de la pureté de l’échantillon et correction des biais de sélection ; encadrement du projet." },
+      links: { Journal: "https://doi.org/10.1093/mnras/staf2116", arXiv: "https://arxiv.org/abs/2508.07311" }, selected: 4 },
     { year: 2026, title: "4MOST Cosmology Redshift Survey (CRS): Clustering properties of CRS BG and LRG target catalogues",
       authors: "B. Bandi, A. Rocher, A. Verdier, J. Loveday, Z. Chen, J. Richard, J.-P. Kneib, T. Shanks, M. J. I. Brown", venue: "Monthly Notices of the Royal Astronomical Society, stag407",
-      note: "Angular clustering tests, galaxy bias measurements and HOD fitting with photometric redshifts; supervised the project.",
-      links: { Journal: "https://doi.org/10.1093/mnras/stag407", arXiv: "https://arxiv.org/abs/2510.02449" } },
+      note: { en: "Angular clustering tests, galaxy bias measurements and HOD fitting with photometric redshifts; supervised the project.",
+              fr: "Tests de regroupement angulaire, mesures du biais des galaxies et ajustement HOD à l’aide de redshifts photométriques ; encadrement du projet." },
+      links: { Journal: "https://doi.org/10.1093/mnras/stag407", arXiv: "https://arxiv.org/abs/2510.02449" }, selected: 6 },
     { year: 2025, title: "Enhancing DESI DR1 Full-Shape analyses using HOD-informed priors",
       authors: "H. Zhang, M. Bonici, A. Rocher, et al.", venue: "Journal of Cosmology and Astroparticle Physics",
-      note: "Created the simulations used in the analysis.",
+      note: { en: "Created the simulations used in the analysis.",
+              fr: "Création des simulations utilisées dans l’analyse." },
       links: { Journal: "https://doi.org/10.1088/1475-7516/2025/11/049", arXiv: "https://arxiv.org/abs/2504.10407" } },
     { year: 2025, title: "ELG Spectroscopic Systematics Analysis of the DESI Data Release 1",
       authors: "J. Yu, A. J. Ross, A. Rocher, et al.", venue: "Journal of Cosmology and Astroparticle Physics",
-      note: "Designed and contributed to the spectroscopic success rate tests.",
+      note: { en: "Designed and contributed to the spectroscopic success rate tests.",
+              fr: "Conception des tests du taux de succès spectroscopique et participation à leur réalisation." },
       links: { arXiv: "https://arxiv.org/abs/2405.16657" } },
     { year: 2024, title: "HOD-Dependent Systematics in Emission Line Galaxies for the DESI 2024 BAO analysis",
       authors: "C. Garcia-Quintero, J. Mena-Fernández, A. Rocher, et al.", venue: "Journal of Cosmology and Astroparticle Physics",
-      note: "Designed and created the simulations used to quantify HOD modelling errors.",
+      note: { en: "Designed and created the simulations used to quantify HOD modelling errors.",
+              fr: "Conception et création des simulations utilisées pour quantifier les erreurs de modélisation HOD." },
       links: { arXiv: "https://arxiv.org/abs/2404.03009" } },
-    { year: 2024, selected: true, title: "Impact of assembly bias on clustering plus weak lensing cosmological analysis",
+    { year: 2024, title: "Impact of assembly bias on clustering plus weak lensing cosmological analysis",
       authors: "R. Paviot, A. Rocher, S. Codis, A. de Mattia, E. Jullo, S. de la Torre", venue: "Astronomy & Astrophysics, 690, A221",
-      note: "HOD fitting to observational data with my codes; ideas and tests on assembly bias.",
+      note: { en: "HOD fitting to observational data with my codes; ideas and tests on assembly bias.",
+              fr: "Ajustement de modèles HOD aux données observationnelles avec mes codes ; idées et tests sur le biais d’assemblage." },
       links: { Journal: "https://www.aanda.org/articles/aa/full_html/2024/10/aa49574-24/aa49574-24.html", arXiv: "https://arxiv.org/abs/2402.07715" } },
     { year: 2023, title: "The DESI One-Percent survey: exploring the Halo Occupation Distribution of Emission Line Galaxies with AbacusSummit simulations",
       authors: "A. Rocher, V. Ruhlmann-Kleider, E. Burtin, S. Yuan, A. de Mattia, A. J. Ross, et al.", venue: "Journal of Cosmology and Astroparticle Physics, 10, 016",
-      note: "HOD study of DESI ELGs with validation data, including conformity bias and the first observational test of assembly bias in ELGs.",
-      links: { Journal: "https://doi.org/10.1088/1475-7516/2023/10/016", arXiv: "https://arxiv.org/abs/2306.06319" }, selected: true },
+      note: { en: "HOD study of DESI ELGs with validation data, including conformity bias and the first observational test of assembly bias in ELGs.",
+              fr: "Étude HOD des ELG de DESI à partir des données de validation, incluant le biais de conformité et le premier test observationnel du biais d’assemblage pour les ELG." },
+      links: { Journal: "https://doi.org/10.1088/1475-7516/2023/10/016", arXiv: "https://arxiv.org/abs/2306.06319" }, selected: 1 },
     { year: 2023, title: "Halo Occupation Distribution of Emission Line Galaxies: fitting method with Gaussian Processes",
       authors: "A. Rocher, V. Ruhlmann-Kleider, E. Burtin, A. de Mattia", venue: "Journal of Cosmology and Astroparticle Physics, 05, 033",
-      note: "An iterative Gaussian-process fitting technique for stochastic, expensive models, applied to ELG HOD modelling.",
+      note: { en: "An iterative Gaussian-process fitting technique for stochastic, expensive models, applied to ELG HOD modelling.",
+              fr: "Une méthode itérative d’ajustement par processus gaussiens pour des modèles stochastiques coûteux, appliquée à la modélisation HOD des ELG." },
       links: { Journal: "https://doi.org/10.1088/1475-7516/2023/05/033", arXiv: "https://arxiv.org/abs/2302.07056" } },
     { year: 2023, title: "Toward an improved interpretation of the galaxy–halo connection for emission-line galaxies in the DESI spectroscopic survey",
       authors: "A. Rocher", venue: "PhD Thesis, CEA Saclay – Université Paris-Saclay",
@@ -423,90 +484,97 @@ const SITE = {
   // Optional `links`, e.g. { Recording: "https://...", Slides: "files/slides.pdf" }.
   talks: [
     { when: "Jun 2026", title: "4MOST Cosmology Redshift Survey: survey design, clustering tests, and early science validation results",
-      event: "European Astronomical Society Annual Meeting (EAS)", place: "Lausanne, Switzerland", kind: "contributed", selected: true },
+      event: { en: "European Astronomical Society Annual Meeting (EAS)", fr: "Congrès annuel de la Société européenne d’astronomie (EAS)" }, place: "Lausanne, Switzerland", kind: "contributed", selected: true },
     { when: "Apr 2026", title: "Cosmology with Stage-V galaxy redshift surveys",
-      event: "MUST France meeting", place: "Marseille, France", kind: "contributed", selected: true },
+      event: { en: "MUST France meeting", fr: "Réunion MUST France" }, place: "Marseille, France", kind: "contributed", selected: true },
     { when: "Jun 2025", title: "Overview of the DESI survey and clustering measurements from DR1 & DR2",
       event: "Swiss Cosmology Days", place: "Zurich, Switzerland", kind: "contributed", selected: true },
     { when: "Jun 2025", title: "Overview of the DESI survey and clustering measurements from DR1 & DR2",
       event: "CosmoFONDUE: Cosmological Fundamental Observables and Novel Discoveries in Universe Evolution", place: "Geneva, Switzerland", kind: "contributed" },
     { when: "Feb 2025", title: "The DESI 1% survey: Halo Occupation Distribution of Emission Line Galaxies",
-      event: "ELG mock challenge workshop", place: "San Sebastián, Spain", kind: "invited" },
+      event: { en: "ELG mock challenge workshop", fr: "Atelier « ELG mock challenge »" }, place: "San Sebastián, Spain", kind: "invited" },
     { when: "Dec 2024", title: "Galaxy–halo connection in galaxy redshift surveys",
-      event: "Seminar at CRAL", place: "Lyon, France", kind: "seminar", selected: true,
+      event: { en: "Seminar at CRAL", fr: "Séminaire du CRAL" }, place: "Lyon, France", kind: "seminar", selected: true,
       links: { Recording: "https://cral.osu-lyon.fr/2024/12/20/seminaire-antoine-rocher-epfl-switzerland/" } },
     { when: "Dec 2024", title: "Update on mock generation for DESI DR2",
-      event: "DESI Collaboration Meeting", place: "Cancún, Mexico (remote)", kind: "contributed" },
+      event: { en: "DESI Collaboration Meeting", fr: "Réunion de la collaboration DESI" }, place: "Cancún, Mexico (remote)", kind: "contributed" },
     { when: "Oct 2024", title: "The DESI 1% survey: Halo Occupation Distribution of Emission Line Galaxies",
       event: "Mock Barcelona", place: "Barcelona, Spain", kind: "invited", selected: true },
     { when: "May 2024", title: "Presentation of the 4MOST-CRS programme",
-      event: "CNRS research group of Cosmological Physics (GDR CoPhy)", place: "Lyon, France", kind: "contributed" },
+      event: { en: "CNRS research group of Cosmological Physics (GDR CoPhy)", fr: "Groupement de recherche CoPhy du CNRS (Cosmological Physics)" }, place: "Lyon, France", kind: "contributed" },
     { when: "Feb 2024", title: "Update from DESI: what can we learn for 4MOST",
-      event: "4MOST Science Team Meeting", place: "Uppsala, Sweden", kind: "contributed" },
+      event: { en: "4MOST Science Team Meeting", fr: "Réunion de l’équipe scientifique de 4MOST" }, place: "Uppsala, Sweden", kind: "contributed" },
     { when: "Apr 2023", title: "The DESI 1% survey: Halo Occupation Distribution of Emission Line Galaxies",
-      event: "KASI Early Career Researcher Cosmology Seminar, Korea Astronomy and Space Science Institute", place: "Remote", kind: "seminar", selected: true,
+      event: { en: "KASI Early Career Researcher Cosmology Seminar, Korea Astronomy and Space Science Institute", fr: "Séminaire de cosmologie des jeunes chercheurs du KASI (Korea Astronomy and Space Science Institute)" }, place: "Remote", kind: "seminar", selected: true,
       links: { Recording: "https://www.youtube.com/watch?v=v6O8NJJu-kg&t=3427s" } },
     { when: "Jan 2023", title: "Galaxy–halo connection with Emission Line Galaxies in DESI",
-      event: "LASTRO-EPFL Seminar", place: "Lausanne, Switzerland", kind: "seminar" },
+      event: { en: "LASTRO-EPFL Seminar", fr: "Séminaire du LASTRO (EPFL)" }, place: "Lausanne, Switzerland", kind: "seminar" },
     { when: "Jan 2023", title: "DESI first results with Early Data",
-      event: "CNRS research group of Cosmological Physics (GDR CoPhy)", place: "Paris, France", kind: "invited" },
+      event: { en: "CNRS research group of Cosmological Physics (GDR CoPhy)", fr: "Groupement de recherche CoPhy du CNRS (Cosmological Physics)" }, place: "Paris, France", kind: "invited" },
     { when: "Jan 2023", title: "DESI ELGs: Status and Early Results",
-      event: "American Astronomical Society 241st Winter Meeting (AAS 241)", place: "Seattle, USA", kind: "invited", selected: true },
+      event: { en: "American Astronomical Society 241st Winter Meeting (AAS 241)", fr: "241e congrès d’hiver de l’American Astronomical Society (AAS 241)" }, place: "Seattle, USA", kind: "invited", selected: true },
     { when: "Dec 2022", title: "Halo Occupation Distribution of Emission Line Galaxies in DESI data",
-      event: "DESI Collaboration Meeting", place: "Cancún, Mexico", kind: "contributed" },
+      event: { en: "DESI Collaboration Meeting", fr: "Réunion de la collaboration DESI" }, place: "Cancún, Mexico", kind: "contributed" },
     { when: "Aug 2022", title: "Galaxy–halo connection in cosmology",
-      event: "Euclid Summer School", place: "Banyuls, France", kind: "contributed" },
+      event: { en: "Euclid Summer School", fr: "École d’été Euclid" }, place: "Banyuls, France", kind: "contributed" },
     { when: "Jun 2022", title: "Galaxy–halo connection with Emission Line Galaxies in DESI data",
-      event: "European Astronomical Society Annual Meeting (EAS)", place: "Valencia, Spain", kind: "contributed" },
+      event: { en: "European Astronomical Society Annual Meeting (EAS)", fr: "Congrès annuel de la Société européenne d’astronomie (EAS)" }, place: "Valencia, Spain", kind: "contributed" },
     { when: "Jun 2022", title: "Halo Occupation Distribution of Emission Line Galaxies in DESI data",
-      event: "DESI Collaboration Meeting", place: "Berkeley, USA", kind: "contributed" },
+      event: { en: "DESI Collaboration Meeting", fr: "Réunion de la collaboration DESI" }, place: "Berkeley, USA", kind: "contributed" },
     { when: "May 2022", title: "Galaxy–halo connection in cosmology",
-      event: "Doctoral School Festival: PHENIICS FEST", place: "Paris, France", kind: "contributed" },
+      event: { en: "Doctoral School Festival: PHENIICS FEST", fr: "PHENIICS FEST, festival de l’école doctorale PHENIICS" }, place: "Paris, France", kind: "contributed" },
     { when: "May 2022", title: "Galaxy–halo connection with Emission Line Galaxies in DESI",
-      event: "Action Dark Energy Meeting (ADE)", place: "Marseille, France", kind: "contributed" },
+      event: { en: "Action Dark Energy Meeting (ADE)", fr: "Réunion de l’Action Dark Energy (ADE)" }, place: "Marseille, France", kind: "contributed" },
     { when: "May 2022", title: "Galaxy–halo connection with Emission Line Galaxies in DESI",
-      event: "DESI France Meeting", place: "Marseille, France", kind: "contributed" }
+      event: { en: "DESI France Meeting", fr: "Réunion DESI France" }, place: "Marseille, France", kind: "contributed" }
   ],
 
-  allPublicationsLink: { label: "Complete list on NASA ADS", url: "https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&p_=0&q=((author%3A%22Rocher%2C%20Antoine%22)%20AND%20year%3A2018-)&sort=date%20desc%2C%20bibcode%20desc" },
+  allPublicationsLink: { label: { en: "Complete list on NASA ADS", fr: "Liste complète sur NASA ADS" }, url: "https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&p_=0&q=((author%3A%22Rocher%2C%20Antoine%22)%20AND%20year%3A2018-)&sort=date%20desc%2C%20bibcode%20desc" },
 
   // Columns of the "Teaching & Supervision" section. Add, remove or reorder freely.
   activities: [
     // a column can hold one list (`items`) or several sub-sections (`groups`)
-    { title: "Teaching", groups: [
-      { title: "Summer schools", items: [
-        { when: "2026", what: "Galaxy clustering observation", where: "Euclid Summer School — lectures (8h)" }
+    { title: { en: "Teaching", fr: "Enseignement" }, groups: [
+      { title: { en: "Summer schools", fr: "Écoles d’été" }, items: [
+        { when: "2026", what: "Galaxy clustering observation",
+          where: { en: "Euclid Summer School — lectures (8h)", fr: "École d’été Euclid — cours (8 h)" } }
       ]},
       { title: "EPFL", items: [
-        { when: "2025 –", what: "Astrophysics I: Introduction to Astrophysics", where: "Teaching assistant & lecturer — undergraduate lectures and tutorials (35h)" },
-        { when: "2024 –", what: "Astrophysics V: Observational Cosmology", where: "Teaching assistant & lecturer — Master's lectures and tutorials (35h)" },
-        { when: "2024 –", what: "Master's physics projects (TP4)", where: "Small research projects (1 day a week, 15 weeks). Topics proposed: cosmic dipole, simulation-based inference, halo finders and halo profiles, 4MOST target selection, marked power spectrum" }
+        { when: "2025 –", what: { en: "Astrophysics I: Introduction to Astrophysics", fr: "Astrophysique I : introduction à l’astrophysique" },
+          where: { en: "Teaching assistant & lecturer — undergraduate lectures and tutorials (35h)", fr: "Assistant et chargé de cours — cours et exercices de bachelor (35 h)" } },
+        { when: "2024 –", what: { en: "Astrophysics V: Observational Cosmology", fr: "Astrophysique V : cosmologie observationnelle" },
+          where: { en: "Teaching assistant & lecturer — Master's lectures and tutorials (35h)", fr: "Assistant et chargé de cours — cours et exercices de master (35 h)" } },
+        { when: "2024 –", what: { en: "Master's physics projects (TP4)", fr: "Travaux pratiques de physique de master (TP4)" },
+          where: { en: "Small research projects (1 day a week, 15 weeks). Topics proposed: cosmic dipole, simulation-based inference, halo finders and halo profiles, 4MOST target selection, marked power spectrum",
+                   fr: "Petits projets de recherche (une journée par semaine pendant 15 semaines). Sujets proposés : dipôle cosmique, inférence fondée sur les simulations, détection et profils des halos, sélection des cibles de 4MOST, spectre de puissance marqué" } }
       ]}
     ]},
-    { title: "Supervision at EPFL", groups: [
-      { title: "PhD students (co-supervision)", items: [
-        { when: "2026 –", what: "Analysis of the 4MOST cosmological survey", where: "Timour Jestin" },
-        { when: "2025 –", what: "Preparation of the 4MOST cosmological survey: target selection and clustering analysis tests", where: "Behnood Bandi (University of Sussex)" },
-        { when: "2024 –", what: "Impact of spectroscopic errors on cosmological analyses", where: "Shengyu He" },
-        { when: "2024 – 2026", what: "Target selection for future galaxy surveys", where: "Aurélien Verdier" }
+    { title: { en: "Supervision at EPFL", fr: "Encadrement à l’EPFL" }, groups: [
+      { title: { en: "PhD students (co-supervision)", fr: "Doctorants (co-encadrement)" }, items: [
+        { when: "2026 –", what: { en: "Analysis of the 4MOST cosmological survey", fr: "Analyse du relevé cosmologique de 4MOST" }, where: "Timour Jestin" },
+        { when: "2025 –", what: { en: "Preparation of the 4MOST cosmological survey: target selection and clustering analysis tests", fr: "Préparation du relevé cosmologique de 4MOST : sélection des cibles et tests d’analyse du regroupement des galaxies" },
+          where: { en: "Behnood Bandi (University of Sussex)", fr: "Behnood Bandi (Université du Sussex)" } },
+        { when: "2024 –", what: { en: "Impact of spectroscopic errors on cosmological analyses", fr: "Impact des erreurs spectroscopiques sur les analyses cosmologiques" }, where: "Shengyu He" },
+        { when: "2024 – 2026", what: { en: "Target selection for future galaxy surveys", fr: "Sélection des cibles pour les futurs relevés de galaxies" }, where: "Aurélien Verdier" }
       ]},
-      { title: "Master's projects", show: 3, items: [   // `show: 3` → the 3 most recent, with a button for the rest
-        { when: "Sep 2026 – Feb 2027", what: "Assessing the redshift success rate of 4MOST cosmological tracers from survey validation data", where: "Luca Krattinger" },
-        { when: "Feb – Dec 2026", what: "Studying modified gravity with N-body simulations", where: "Thibault Biel (co-supervision)" },
-        { when: "Feb – Jul 2026", what: "Improving QSO selection with machine learning methods", where: "Adele Saliou" },
-        { when: "Apr – Jul 2025", what: "Modelling the spatial distribution of ELGs in DESI using neural networks", where: "Louis Bersegol" },
-        { when: "Sep 2024 – Jun 2025", what: "Photometric redshift clustering of galaxy targets from the 4MOST-Cosmology Redshift Survey", where: "Zhuo Chen" }
+      { title: { en: "Master's projects", fr: "Projets de master" }, show: 3, items: [   // `show: 3` → the 3 most recent, with a button for the rest
+        { when: "Sep 2026 – Feb 2027", what: { en: "Assessing the redshift success rate of 4MOST cosmological tracers from survey validation data", fr: "Évaluation du taux de succès en redshift des traceurs cosmologiques de 4MOST à partir des données de validation" }, where: "Luca Krattinger" },
+        { when: "Feb – Dec 2026", what: { en: "Studying modified gravity with N-body simulations", fr: "Étude de la gravité modifiée avec des simulations à N corps" },
+          where: { en: "Thibault Biel (co-supervision)", fr: "Thibault Biel (co-encadrement)" } },
+        { when: "Feb – Jul 2026", what: { en: "Improving QSO selection with machine learning methods", fr: "Amélioration de la sélection des quasars (QSO) par apprentissage automatique" }, where: "Adele Saliou" },
+        { when: "Apr – Jul 2025", what: { en: "Modelling the spatial distribution of ELGs in DESI using neural networks", fr: "Modélisation de la distribution spatiale des ELG de DESI par réseaux de neurones" }, where: "Louis Bersegol" },
+        { when: "Sep 2024 – Jun 2025", what: { en: "Photometric redshift clustering of galaxy targets from the 4MOST-Cosmology Redshift Survey", fr: "Regroupement des galaxies cibles du 4MOST Cosmology Redshift Survey à partir de redshifts photométriques" }, where: "Zhuo Chen" }
       ]}
     ]}
   ],
 
   // Hobbies: emoji or "" for icon, optional image (e.g. "img/hiking.jpg"). Set to [] to hide the section.
   hobbies: [
-    { icon: "🥾", title: "Hiking", text: "", image: "" },
+    { icon: "🥾", title: { en: "Hiking", fr: "Randonnée" }, text: "", image: "" },
     { icon: "⛷️", title: "Ski", text: "", image: "" },
     { icon: "🧘", title: "Yoga", text: "", image: "" },
-    { icon: "🍳", title: "Cooking", text: "", image: "" },
-    { icon: "🚐", title: "Van trips", text: "", image: "" }
+    { icon: "🍳", title: { en: "Cooking", fr: "Cuisine" }, text: "", image: "" },
+    { icon: "🚐", title: { en: "Van trips", fr: "Voyages en van" }, text: "", image: "" }
   ],
 
   // Faint background video behind the page (below the top banner). Set to null to turn it off.
@@ -517,15 +585,99 @@ const SITE = {
     mobile:  ["img/bg-mobile.mp4", "img/bg-mobile.webm"],  // phones: small file (YouTube rarely autoplays on phones)
     poster:  "img/bg-poster.jpg"                           // still frame, shown while loading and for reduced motion
   },
-  backgroundVideoCredit: "Background video: DESI map flythrough. Credit: DESI Collaboration and DESI Member Institutions/DOE/KPNO/NOIRLab/NSF/AURA/R. Proctor; image processing: M. Zamani (NSF NOIRLab)",
+  backgroundVideoCredit: { en: "Background video: DESI map flythrough. Credit: DESI Collaboration and DESI Member Institutions/DOE/KPNO/NOIRLab/NSF/AURA/R. Proctor; image processing: M. Zamani (NSF NOIRLab)",
+                           fr: "Vidéo d’arrière-plan : survol de la carte de DESI. Crédit : collaboration DESI et institutions membres de DESI/DOE/KPNO/NOIRLab/NSF/AURA/R. Proctor ; traitement d’image : M. Zamani (NSF NOIRLab)" },
 
-  address: "Laboratory of Astrophysics (LASTRO), EPFL\nOffice BSP 311 (Cubotron UNIL)\nRte de la Sorge, 1015 Lausanne, Switzerland",
+  address: { en: "Laboratory of Astrophysics (LASTRO), EPFL\nOffice BSP 311 (Cubotron UNIL)\nRte de la Sorge, 1015 Lausanne, Switzerland",
+             fr: "Laboratoire d’astrophysique (LASTRO), EPFL\nBureau BSP 311 (Cubotron UNIL)\nRte de la Sorge, 1015 Lausanne, Suisse" },
   phone: "",                         // add a number here to show it
   profiles: {
     "GitHub": "https://github.com/antoine-rocher",
     "NASA ADS": "https://ui.adsabs.harvard.edu/search/q=author%3A%22Rocher%2C%20Antoine%22&sort=date%20desc%2C%20bibcode%20desc",
     "ORCID": "https://orcid.org/0000-0003-4349-6424",
     "LinkedIn": ""
+  }
+};
+
+/* --------------------------------------------------------------------------
+   🌍  INTERFACE TEXT in each language (menu, headings, buttons, tabs…).
+   The French part also lists the words used to put talk dates and places,
+   paper badges and journal status into French automatically.
+   -------------------------------------------------------------------------- */
+const TEXT = {
+  en: {
+    "meta.description": "Antoine Rocher, cosmologist at EPFL: large-scale structure, galaxy–halo connection, DESI, 4MOST and WST.",
+    "lang.button": "FR", "lang.label": "Version française", "lang.code": "fr",
+    "nav.about": "About", "nav.research": "Research", "nav.pubs": "Publications & talks",
+    "nav.teaching": "Teaching", "nav.hobbies": "Hobbies", "nav.contact": "Contact",
+    "aria.theme": "Toggle dark mode", "aria.menu": "Open menu",
+    "hero.cv": "Download CV", "hero.pubs": "Publications", "hero.contact": "Get in touch",
+    "hero.credit": "Background: DESI's 3D map of the Universe. Credit: Claire Lamman/DESI collaboration",
+    "portrait": "Portrait of {name}",
+    "about.title": "About",
+    "research.title": "Research", "research.lead": "An overview of the main projects I work on.", "research.more": "Read more",
+    "pubs.title": "Publications & talks",
+    "tab.selected": "Selected", "tab.major": "Major contributions", "tab.all": "All",
+    "tab.talksSelected": "Selected talks", "tab.talksAll": "All talks",
+    "lead.selected": "A selection of papers that best represent my work.",
+    "lead.major": "Papers where I am first, second or third author.",
+    "lead.all": "All my papers, including DESI collaboration papers.",
+    "lead.talksSelected": "A selection of invited and recent talks.",
+    "lead.talksAll": "Talks at conferences, workshops, collaboration meetings and seminars.",
+    "group.papers": "Papers", "group.talks": "Talks",
+    "teaching.title": "Teaching & Supervision",
+    "teaching.lead": "Courses I teach at EPFL and at summer schools, and the students I supervise.",
+    "more.all": "Show all {n}", "more.fewer": "Show fewer",
+    "hobbies.title": "Hobbies", "hobbies.lead": "What I enjoy when I'm away from research.",
+    "contact.title": "Contact",
+    "contact.lead": "Feel free to reach out about collaborations, talks, or questions about my work.",
+    "contact.email": "Email", "contact.office": "Office", "contact.phone": "Phone",
+    "footer.top": "Back to top ↑", "video.title": "Background video",
+    "cited": "Cited by {n}"
+  },
+  fr: {
+    "meta.description": "Antoine Rocher, cosmologiste à l’EPFL : structures à grande échelle, connexion galaxie–halo, DESI, 4MOST et WST.",
+    "lang.button": "EN", "lang.label": "English version", "lang.code": "en",
+    "nav.about": "À propos", "nav.research": "Recherche", "nav.pubs": "Publications et exposés",
+    "nav.teaching": "Enseignement", "nav.hobbies": "Loisirs", "nav.contact": "Contact",
+    "aria.theme": "Activer ou désactiver le mode sombre", "aria.menu": "Ouvrir le menu",
+    "hero.cv": "Télécharger le CV", "hero.pubs": "Publications", "hero.contact": "Me contacter",
+    "hero.credit": "Arrière-plan : carte 3D de l’Univers réalisée par DESI. Crédit : Claire Lamman/collaboration DESI",
+    "portrait": "Portrait d’{name}",
+    "about.title": "À propos",
+    "research.title": "Recherche", "research.lead": "Un aperçu de mes principaux projets de recherche.", "research.more": "En savoir plus",
+    "pubs.title": "Publications et exposés",
+    "tab.selected": "Sélection", "tab.major": "Contributions majeures", "tab.all": "Tous",
+    "tab.talksSelected": "Sélection d’exposés", "tab.talksAll": "Tous les exposés",
+    "lead.selected": "Une sélection d’articles représentatifs de mes travaux.",
+    "lead.major": "Les articles dont je suis premier, deuxième ou troisième auteur.",
+    "lead.all": "Tous mes articles, y compris ceux de la collaboration DESI.",
+    "lead.talksSelected": "Une sélection d’exposés invités et récents.",
+    "lead.talksAll": "Exposés donnés lors de conférences, d’ateliers, de réunions de collaboration et de séminaires.",
+    "group.papers": "Articles", "group.talks": "Exposés",
+    "teaching.title": "Enseignement et encadrement",
+    "teaching.lead": "Les cours que je donne à l’EPFL et en écoles d’été, et les étudiants que j’encadre.",
+    "more.all": "Tout afficher ({n})", "more.fewer": "Afficher moins",
+    "hobbies.title": "Loisirs", "hobbies.lead": "Ce que j’aime faire en dehors de la recherche.",
+    "contact.title": "Contact",
+    "contact.lead": "N’hésitez pas à me contacter pour une collaboration, une invitation à un exposé ou toute question sur mes travaux.",
+    "contact.email": "E-mail", "contact.office": "Bureau", "contact.phone": "Téléphone",
+    "footer.top": "Haut de page ↑", "video.title": "Vidéo d’arrière-plan",
+    "cited": "Cité {n} fois",
+
+    // Words put into French automatically
+    facts:  { "Current position": "Poste actuel", "Research impact": "Impact scientifique", "Collaborations": "Collaborations",
+              "Education": "Formation", "Interests": "Centres d’intérêt" },
+    months: { Jan: "janv.", Feb: "févr.", Mar: "mars", Apr: "avr.", May: "mai", Jun: "juin",
+              Jul: "juil.", Aug: "août", Sep: "sept.", Oct: "oct.", Nov: "nov.", Dec: "déc." },
+    places: { "Switzerland": "Suisse", "Spain": "Espagne", "Mexico": "Mexique", "Sweden": "Suède", "USA": "États-Unis",
+              "Geneva": "Genève", "Barcelona": "Barcelone", "Valencia": "Valence", "San Sebastián": "Saint-Sébastien",
+              "Remote": "À distance", "remote": "à distance" },
+    badges: { "accepted": "accepté", "in prep.": "en préparation", "submitted": "soumis", "preprint": "prépublication",
+              "white paper": "livre blanc", "invited": "invité", "seminar": "séminaire" },
+    venues: { "In preparation for ": "En préparation pour ", "Submitted to ": "Soumis à ", "Accepted in ": "Accepté pour publication dans ",
+              "PhD Thesis": "Thèse de doctorat", "arXiv preprint": "Prépublication arXiv" },
+    links:  { "Journal": "Journal", "Recording": "Enregistrement" }
   }
 };
 /* ========================================================================== */
@@ -536,19 +688,20 @@ const SITE = {
     <a class="brand" href="#top" id="brand"></a>
     <nav>
       <ul id="menu">
-        <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications &amp; talks</a></li>
-        <li id="nav-teaching"><a href="#teaching">Teaching</a></li>
-        <li id="nav-hobbies"><a href="#hobbies">Hobbies</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-t="nav.about"></a></li>
+        <li><a href="#research" data-t="nav.research"></a></li>
+        <li><a href="#publications" data-t="nav.pubs"></a></li>
+        <li id="nav-teaching"><a href="#teaching" data-t="nav.teaching"></a></li>
+        <li id="nav-hobbies"><a href="#hobbies" data-t="nav.hobbies"></a></li>
+        <li><a href="#contact" data-t="nav.contact"></a></li>
       </ul>
     </nav>
     <div class="nav-actions">
-      <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
+      <button class="icon-btn lang-btn" id="lang" type="button"></button>
+      <button class="icon-btn" id="theme" type="button" data-t-aria="aria.theme">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" data-t-aria="aria.menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
@@ -568,13 +721,13 @@ const SITE = {
       <div class="photo" id="h-photo"></div>
     </div>
     <div class="wrap">
-      <p class="sky-credit">Background: DESI's 3D map of the Universe. Credit: Claire Lamman/DESI collaboration</p>
+      <p class="sky-credit" data-t="hero.credit"></p>
     </div>
   </section>
 
   <section class="block" id="about">
     <div class="wrap">
-      <h2>About</h2>
+      <h2 data-t="about.title"></h2>
       <div class="about-grid">
         <div id="about-text"></div>
         <dl class="facts" id="facts"></dl>
@@ -584,15 +737,15 @@ const SITE = {
 
   <section class="block" id="research">
     <div class="wrap">
-      <h2>Research</h2>
-      <p class="lead">An overview of the main projects I work on.</p>
+      <h2 data-t="research.title"></h2>
+      <p class="lead" data-t="research.lead"></p>
       <div class="cards" id="cards"></div>
     </div>
   </section>
 
   <section class="block" id="publications">
     <div class="wrap">
-      <h2>Publications &amp; talks</h2>
+      <h2 data-t="pubs.title"></h2>
       <p class="lead" id="pub-lead"></p>
       <div class="pub-tools" id="filters"></div>
       <ul class="pubs" id="pubs"></ul>
@@ -601,147 +754,90 @@ const SITE = {
 
   <section class="block" id="teaching">
     <div class="wrap">
-      <h2>Teaching &amp; Supervision</h2>
-      <p class="lead">Courses I teach at EPFL and at summer schools, and the students I supervise.</p>
+      <h2 data-t="teaching.title"></h2>
+      <p class="lead" data-t="teaching.lead"></p>
       <div class="two-col" id="activities"></div>
     </div>
   </section>
 
   <section class="block" id="hobbies">
     <div class="wrap">
-      <h2>Hobbies</h2>
-      <p class="lead">What I enjoy when I'm away from research.</p>
+      <h2 data-t="hobbies.title"></h2>
+      <p class="lead" data-t="hobbies.lead"></p>
       <div class="hobbies" id="hobby-list"></div>
     </div>
   </section>
 
   <section class="block" id="contact" style="border-bottom:none">
     <div class="wrap">
-      <h2>Contact</h2>
-      <p class="lead">Feel free to reach out about collaborations, talks, or questions about my work.</p>
+      <h2 data-t="contact.title"></h2>
+      <p class="lead" data-t="contact.lead"></p>
       <div class="contact">
         <ul class="links-list" id="profiles"></ul>
         <div>
-          <p><strong>Email</strong><br><span id="email"></span></p>
-          <p><strong>Office</strong><br><address id="address"></address></p>
-          <p id="phone-wrap"><strong>Phone</strong><br><span id="phone"></span></p>
+          <p><strong data-t="contact.email"></strong><br><span id="email"></span></p>
+          <p><strong data-t="contact.office"></strong><br><address id="address"></address></p>
+          <p id="phone-wrap"><strong data-t="contact.phone"></strong><br><span id="phone"></span></p>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span id="copy"></span><a href="#top">Back to top ↑</a><p class="video-credit" id="video-credit"></p></div></footer>
+<footer><div class="wrap"><span id="copy"></span><a href="#top" data-t="footer.top"></a><p class="video-credit" id="video-credit"></p></div></footer>
 
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const S = SITE;
+  const root = document.documentElement;
+  const LANGS = Object.keys(TEXT);
+  const stored = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const urlLang = () => { try { return new URLSearchParams(location.search).get("lang"); } catch (e) { return null; } };
+  // language: ?lang=fr in the address, else the visitor's last choice, else English
+  let lang = [urlLang(), stored("lang")].find(l => LANGS.includes(l)) || "en";
 
-  document.title = S.name + " · " + (S.role.split("·")[0].trim() || "Researcher");
-  $("brand").textContent = S.shortName || S.name;
-  $("h-inst").textContent = S.institution;
-  $("h-name").textContent = S.name;
-  $("h-role").textContent = S.role;
-  $("h-tag").textContent = S.tagline;
-
-  const btns = [];
-  if (S.cv) btns.push(`<a class="btn primary" href="${esc(S.cv)}" target="_blank" rel="noopener">Download CV</a>`);
-  btns.push(`<a class="btn" href="#publications">Publications</a>`, `<a class="btn" href="#contact">Get in touch</a>`);
-  $("h-btns").innerHTML = btns.join("");
-
-  const initials = S.name.split(/\s+/).map(w => w[0]).slice(0,2).join("").toUpperCase();
-  const showInitials = () => { $("h-photo").innerHTML = `<div class="initials" aria-hidden="true">${esc(initials)}</div>`; };
-  if (S.photo) {
-    const img = new Image(); img.className = "portrait"; img.alt = "Portrait of " + S.name;
-    img.onerror = showInitials; img.src = S.photo; $("h-photo").appendChild(img);
-  } else showInitials();
-
-  $("about-text").innerHTML = S.about.map(p => `<p>${esc(p)}</p>`).join("");
-  $("facts").innerHTML = Object.entries(S.facts).map(([k,v]) => {
-    let dd;
-    if (k.toLowerCase().includes("interest") && Array.isArray(v)) dd = `<div class="chips">${v.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`;
-    else dd = Array.isArray(v) ? v.map(esc).join("<br>") : esc(v);
-    return `<dt>${esc(k)}</dt><dd>${dd}</dd>`;
-  }).join("");
-
-  $("cards").innerHTML = S.research.map(r => {
-    // a card can have one `link` (+ `linkLabel`) or a list of `links: [{label, url}]`
-    const links = (r.links || (r.link ? [{ label: r.linkLabel || "Read more", url: r.link }] : [])).filter(l => l.url);
-    const img = `<img class="thumb${r.fit === "contain" ? " contain" : ""}" src="${esc(r.image)}" alt="${esc(r.alt || "")}" loading="lazy">`;
-    return `
-    <article class="card">
-      ${r.image ? ((href => href ? `<a href="${esc(href)}" target="_blank" rel="noopener" tabindex="-1">${img}</a>` : img)(r.imageLink || (links.length === 1 ? links[0].url : ""))) : `<div class="thumb"></div>`}
-      <div class="body"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>
-      ${r.credit ? `<p class="credit">${esc(r.credit)}</p>` : ""}
-      ${links.length ? `<div class="more-links">${links.map(l => `<a class="more" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} →</a>`).join("")}</div>` : ""}</div>
-    </article>`; }).join("");
-
-  // Publications & talks, with filter tabs
-  const hl = S.highlightAuthor;
-  const pubs = S.publications, talks = S.talks || [];
-  const isMajor = p => p.major !== undefined ? p.major
-    : (p.authors || "").split(",").map(x => x.trim()).slice(0, 3).includes(hl);
-  const TABS = [
-    { id: "selected", group: "papers", label: "Selected", lead: "A selection of papers that best represent my work.", items: () => pubs.filter(p => p.selected) },
-    { id: "major", group: "papers", label: "Major contributions", lead: "Papers where I am first, second or third author.", items: () => pubs.filter(isMajor) },
-    { id: "all", group: "papers", label: "All", lead: "All my papers, including DESI collaboration papers.", items: () => pubs },
-    { id: "talks-selected", group: "talks", label: "Selected talks", lead: "A selection of invited and recent talks.", items: () => talks.filter(t => t.selected) },
-    { id: "talks-all", group: "talks", label: "All talks", lead: "Talks at conferences, workshops, collaboration meetings and seminars.", items: () => talks }
-  ].filter(t => t.items().length);
-  let current = TABS[0] && TABS[0].id;
-  const pubItem = p => `
-      <li class="pub">
-        <div class="year">${esc(p.year)}</div>
-        <div>
-          <p class="title">${esc(p.title)}${p.status ? `<span class="badge">${esc(p.status)}</span>` : ""}</p>
-          <p class="authors">${hl ? esc(p.authors).split(esc(hl)).join(`<strong>${esc(hl)}</strong>`) : esc(p.authors)}</p>
-          ${p.venue ? `<p class="venue">${esc(p.venue)}</p>` : ""}
-          ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
-          <div class="links">${Object.entries(p.links || {}).filter(([,u]) => u).map(([k,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}</div>
-        </div>
-      </li>`;
-  const talkItem = t => `
-      <li class="pub talk">
-        <div class="year">${esc(t.when)}</div>
-        <div>
-          <p class="title">${esc(t.title)}${t.kind && t.kind !== "contributed" ? `<span class="badge">${esc(t.kind)}</span>` : ""}</p>
-          <p class="venue">${esc(t.event)}</p>
-          ${t.place ? `<p class="place">${esc(t.place)}</p>` : ""}
-          ${t.links ? `<div class="links">${Object.entries(t.links).filter(([,u]) => u).map(([k,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}</div>` : ""}
-        </div>
-      </li>`;
-  const renderPubs = () => {
-    const tab = TABS.find(t => t.id === current);
-    if (!tab) return;
-    const items = tab.items();
-    $("pubs").innerHTML = tab.group === "talks" ? items.map(talkItem).join("")
-      : items.slice().sort((a, b) => b.year - a.year).map(pubItem).join("");
-    const all = S.allPublicationsLink;
-    $("pub-lead").innerHTML = esc(tab.lead) + (tab.group === "papers" && all && all.url
-      ? ` <a href="${esc(all.url)}" target="_blank" rel="noopener">${esc(all.label)} →</a>` : "");
-    document.querySelectorAll("#filters .filter").forEach(b => {
-      const on = b.dataset.t === current; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
-    });
+  // French spacing: a non-breaking space before : ; ! ? and inside « »
+  const typo = s => lang !== "fr" ? s
+    : s.replace(/ ([:;!?»])/g, (m, c) => (c === ":" || c === "»" ? "\u00a0" : "\u202f") + c).replace(/« /g, "«\u00a0");
+  const txt = s => typo(String(s == null ? "" : s));
+  const esc = s => txt(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  // { en: "…", fr: "…" } → the text in the current language (English if the other is missing)
+  const isPair = v => v && typeof v === "object" && !Array.isArray(v) && "en" in v && Object.keys(v).every(k => LANGS.includes(k));
+  const loc = v => isPair(v) ? loc(v[lang] !== undefined && v[lang] !== "" ? v[lang] : v.en)
+    : Array.isArray(v) ? v.map(loc)
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, loc(x)]))
+    : v;
+  const T = (k, vars) => {
+    let s = (TEXT[lang] && TEXT[lang][k] !== undefined) ? TEXT[lang][k] : (TEXT.en[k] !== undefined ? TEXT.en[k] : k);
+    for (const n in vars || {}) s = s.split("{" + n + "}").join(vars[n]);
+    return s;
   };
-  $("filters").innerHTML = ["papers", "talks"].map(g => {
-    const tabs = TABS.filter(t => t.group === g);
-    return tabs.length ? `<div class="filter-group" role="group" aria-label="${g === "papers" ? "Papers" : "Talks"}">` +
-      tabs.map(t => `<button class="filter" type="button" data-t="${t.id}">${esc(t.label)}<span class="count">${t.items().length}</span></button>`).join("") + `</div>` : "";
-  }).join("");
-  $("filters").addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) { current = b.dataset.t; renderPubs(); } });
-  renderPubs();
+  // automatic French for dates, places, badges, journal status and link names
+  const V = k => (lang !== "en" && TEXT[lang] && TEXT[lang][k]) || null;
+  const words = (s, map) => !map ? s : Object.keys(map).sort((a, b) => b.length - a.length).reduce((acc, w) =>
+    acc.replace(new RegExp("(^|[^\\p{L}])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}])", "gu"), (m, pre) => pre + map[w]), s);
+  const tWhen  = s => words(String(s), V("months"));
+  const tPlace = s => words(String(s), V("places"));
+  const tBadge = s => (V("badges") || {})[s] || s;
+  const tLink  = s => (V("links") || {})[s] || s;
+  const tFact  = s => (V("facts") || {})[s] || s;
+  const tVenue = s => { const m = V("venues"); if (m) for (const a in m) if (s.startsWith(a)) return m[a] + s.slice(a.length); return s; };
 
-  const tl = (arr, show) => arr.map((i, k) => `<li${show && k >= show ? " hidden" : ""}><div class="when">${esc(i.when)}</div><p class="what">${esc(i.what)}</p><p class="where">${esc(i.where)}</p></li>`).join("");
-  // a group with `show: N` lists its first N items and a button to reveal the rest
-  const moreBtn = g => g.show && g.items.length > g.show
-    ? `<button class="show-more" type="button" aria-expanded="false" data-show="${g.show}" data-all="Show all ${g.items.length}" data-less="Show fewer">Show all ${g.items.length}</button>` : "";
+  // ---------- things set up once ----------
+  const S0 = SITE;
+  if (S0.photo) {
+    const img = new Image(); img.className = "portrait";
+    img.onerror = () => { $("h-photo").innerHTML = `<div class="initials" aria-hidden="true">${esc(S0.name.split(/\s+/).map(w => w[0]).slice(0,2).join("").toUpperCase())}</div>`; };
+    img.src = S0.photo; $("h-photo").appendChild(img);
+  } else $("h-photo").innerHTML = `<div class="initials" aria-hidden="true">${esc(S0.name.split(/\s+/).map(w => w[0]).slice(0,2).join("").toUpperCase())}</div>`;
+
   const groupsOf = a => a.groups ? a.groups.filter(g => g.items && g.items.length) : (a.items && a.items.length ? [{ items: a.items }] : []);
-  const acts = (S.activities || []).filter(a => groupsOf(a).length);
-  if (!acts.length) { $("teaching").remove(); $("nav-teaching").remove(); }
-  else $("activities").innerHTML = acts.map(a => `<div><h3 class="sub">${esc(a.title)}</h3>` +
-    groupsOf(a).map(g => (g.title ? `<h4 class="subsub">${esc(g.title)}</h4>` : "") + `<ul class="timeline">${tl(g.items, g.show)}</ul>` + moreBtn(g)).join("") + `</div>`).join("");
+  if (!(S0.activities || []).filter(a => groupsOf(a).length).length) { $("teaching").remove(); $("nav-teaching").remove(); }
+  if (!(S0.hobbies || []).length) { $("hobbies").remove(); $("nav-hobbies").remove(); }
+
+  let current = null, renderPubs = () => {};
+  $("filters").addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) { current = b.dataset.t; renderPubs(); } });
   $("activities").addEventListener("click", e => {
     const b = e.target.closest(".show-more"); if (!b) return;
     const open = b.getAttribute("aria-expanded") !== "true";
@@ -750,29 +846,180 @@ const SITE = {
     b.setAttribute("aria-expanded", open); b.textContent = open ? b.dataset.less : b.dataset.all;
   });
 
-  const hobbies = S.hobbies || [];
-  if (!hobbies.length) { $("hobbies").remove(); $("nav-hobbies").remove(); }
-  else $("hobby-list").innerHTML = hobbies.map(h => `
-    <article class="hobby">
-      ${h.image ? `<img src="${esc(h.image)}" alt="${esc(h.title)}">` : ""}
-      <div class="body">
-        ${!h.image && h.icon ? `<div class="emoji" aria-hidden="true">${esc(h.icon)}</div>` : ""}
-        <h3>${esc(h.title)}</h3>${h.text ? `<p>${esc(h.text)}</p>` : ""}
-      </div>
-    </article>`).join("");
+  // ---------- weekly data from INSPIRE (data/publications.json, written by a GitHub Action) ----------
+  let AUTO = null;
+  const arxivOf = p => { const m = String((p.links || {}).arXiv || "").match(/(\d{4}\.\d{4,5}|[a-z-]+\/\d{7})/i); return m ? m[1] : ""; };
+  const doiOf = p => { const m = String((p.links || {}).Journal || "").match(/10\.\d{4,9}\/[^\s?#]+/); return m ? m[0].toLowerCase() : ""; };
+  const norm = t => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const merge = (pubs, auto, exclude) => {
+    const by = {}; const used = new Set();
+    auto.papers.forEach(a => { if (a.arxiv) by["x" + a.arxiv] = a; if (a.doi) by["d" + a.doi.toLowerCase()] = a; by["t" + norm(a.title)] = a; });
+    const out = pubs.map(p => {
+      const a = by["x" + arxivOf(p)] || by["d" + doiOf(p)] || by["t" + norm(p.title)];
+      if (!a) return p;
+      used.add(a);
+      const links = a.journal && a.doi && !(p.links || {}).Journal ? Object.assign({ Journal: "https://doi.org/" + a.doi }, p.links) : Object.assign({}, p.links);
+      if (a.arxiv && !links.arXiv) links.arXiv = "https://arxiv.org/abs/" + a.arxiv;
+      const q = Object.assign({}, p, { links, citations: a.citations });
+      // a submitted, accepted or in-preparation paper that has since appeared in a journal or on arXiv
+      if (a.journal && ["submitted", "accepted", "preprint", "in prep."].includes(p.status)) { q.venue = a.venue; delete q.status; }
+      else if (!a.journal && p.status === "in prep.") { q.venue = "arXiv preprint"; q.status = "preprint"; }
+      return q;
+    });
+    auto.papers.filter(a => !used.has(a) && a.type === "article" && !(exclude || []).includes(a.arxiv)).forEach(a => out.push({
+      year: a.year, title: a.title, authors: a.authors, venue: a.venue, citations: a.citations,
+      links: Object.assign(a.journal && a.doi ? { Journal: "https://doi.org/" + a.doi } : {}, a.arxiv ? { arXiv: "https://arxiv.org/abs/" + a.arxiv } : {}) }));
+    return out;
+  };
 
-  const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
-  $("profiles").innerHTML = Object.entries(S.profiles).filter(([,u]) => u)
-    .map(([k,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${icon}${esc(k)}</a></li>`).join("");
-  // the address is stored as "name [at] domain" in the source (harder for spam bots) and rebuilt here as a clickable link
-  const mail = S.email.replace(/\s*\[at\]\s*/i, "@").replace(/\s*\[dot\]\s*/gi, ".");
-  $("email").innerHTML = `<a href="mailto:${esc(mail)}">${esc(mail)}</a>`;
-  if (S.phone) $("phone").textContent = S.phone; else $("phone-wrap").remove();
-  $("address").innerHTML = esc(S.address).replace(/\n/g, "<br>");
-  $("copy").textContent = `© ${new Date().getFullYear()} ${S.name}`;
+  // ---------- everything that depends on the language ----------
+  function render() {
+    const S = loc(S0);
+    if (AUTO) S.publications = merge(S.publications, AUTO, S.autoExclude);
+    const num = n => Number(n).toLocaleString(lang === "fr" ? "fr-FR" : "en-US");
+    // {papers} and {citations} in a fact; without INSPIRE data the part with {citations} is left out
+    const fill = s => typeof s !== "string" ? s : s.split(" · ").filter(part => AUTO || !part.includes("{citations}")).join(" · ")
+      .split("{papers}").join(S.publications.length).split("{citations}").join(AUTO ? num(Math.floor(AUTO.citations / 100) * 100) : "");
+    root.lang = lang;
+    document.title = txt(S.name + " · " + (String(S.role).split("·")[0].trim() || "Researcher"));
+    const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", txt(T("meta.description")));
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = txt(T(el.dataset.t)); });
+    document.querySelectorAll("[data-t-aria]").forEach(el => { el.setAttribute("aria-label", txt(T(el.dataset.tAria))); });
+    const lb = $("lang"); lb.textContent = T("lang.button"); lb.setAttribute("aria-label", T("lang.label"));
+    lb.title = T("lang.label"); lb.lang = T("lang.code");
+
+    $("brand").textContent = S.shortName || S.name;
+    $("h-inst").textContent = txt(S.institution);
+    $("h-name").textContent = S.name;
+    $("h-role").textContent = txt(S.role);
+    $("h-tag").textContent = txt(S.tagline);
+    const btns = [];
+    if (S.cv) btns.push(`<a class="btn primary" href="${esc(S.cv)}" target="_blank" rel="noopener">${esc(T("hero.cv"))}</a>`);
+    btns.push(`<a class="btn" href="#publications">${esc(T("hero.pubs"))}</a>`, `<a class="btn" href="#contact">${esc(T("hero.contact"))}</a>`);
+    $("h-btns").innerHTML = btns.join("");
+    const portrait = document.querySelector("#h-photo .portrait"); if (portrait) portrait.alt = txt(T("portrait", { name: S.name }));
+
+    $("about-text").innerHTML = S.about.map(p => `<p>${esc(p)}</p>`).join("");
+    $("facts").innerHTML = Object.entries(S.facts).map(([k,v]) => {
+      let dd;
+      if (k.toLowerCase().includes("interest") && Array.isArray(v)) dd = `<div class="chips">${v.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`;
+      else dd = Array.isArray(v) ? v.map(esc).join("<br>") : esc(fill(v));
+      return `<dt>${esc(tFact(k))}</dt><dd>${dd}</dd>`;
+    }).join("");
+
+    $("cards").innerHTML = S.research.map(r => {
+      // a card can have one `link` (+ `linkLabel`) or a list of `links: [{label, url}]`
+      const links = (r.links || (r.link ? [{ label: r.linkLabel || T("research.more"), url: r.link }] : [])).filter(l => l.url);
+      const img = `<img class="thumb${r.fit === "contain" ? " contain" : ""}" src="${esc(r.image)}" alt="${esc(r.alt || "")}" loading="lazy">`;
+      return `
+      <article class="card">
+        ${r.image ? ((href => href ? `<a href="${esc(href)}" target="_blank" rel="noopener" tabindex="-1">${img}</a>` : img)(r.imageLink || (links.length === 1 ? links[0].url : ""))) : `<div class="thumb"></div>`}
+        <div class="body"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>
+        ${r.credit ? `<p class="credit">${esc(r.credit)}</p>` : ""}
+        ${links.length ? `<div class="more-links">${links.map(l => `<a class="more" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} →</a>`).join("")}</div>` : ""}</div>
+      </article>`; }).join("");
+
+    // Publications & talks, with filter tabs
+    const hl = S.highlightAuthor;
+    const pubs = S.publications, talks = S.talks || [];
+    const isMajor = p => p.major !== undefined ? p.major
+      : (p.authors || "").split(",").map(x => x.trim()).slice(0, 3).includes(hl);
+    // place under "Selected": `selected: 1`, `selected: 2`… first, then `selected: true` papers
+    const rank = p => typeof p.selected === "number" ? p.selected : Infinity;
+    const TABS = [
+      { id: "selected", group: "papers", items: () => pubs.filter(p => p.selected) },
+      { id: "major", group: "papers", items: () => pubs.filter(isMajor) },
+      { id: "all", group: "papers", items: () => pubs },
+      { id: "talksSelected", group: "talks", items: () => talks.filter(t => t.selected) },
+      { id: "talksAll", group: "talks", items: () => talks }
+    ].filter(t => t.items().length);
+    if (!TABS.some(t => t.id === current)) current = TABS[0] && TABS[0].id;
+    const linkList = links => Object.entries(links || {}).filter(([,u]) => u).map(([k,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(tLink(k))}</a>`).join("");
+    const pubItem = p => `
+        <li class="pub">
+          <div class="year">${esc(p.year)}</div>
+          <div>
+            <p class="title">${esc(p.title)}${p.status ? `<span class="badge">${esc(tBadge(p.status))}</span>` : ""}</p>
+            <p class="authors">${hl ? esc(p.authors).split(esc(hl)).join(`<strong>${esc(hl)}</strong>`) : esc(p.authors)}</p>
+            ${p.venue ? `<p class="venue">${esc(tVenue(p.venue))}</p>` : ""}
+            ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+            <div class="links">${linkList(p.links)}${p.citations ? `<span class="cites">${esc(T("cited", { n: num(p.citations) }))}</span>` : ""}</div>
+          </div>
+        </li>`;
+    const talkItem = t => `
+        <li class="pub talk">
+          <div class="year">${esc(tWhen(t.when))}</div>
+          <div>
+            <p class="title">${esc(t.title)}${t.kind && t.kind !== "contributed" ? `<span class="badge">${esc(tBadge(t.kind))}</span>` : ""}</p>
+            <p class="venue">${esc(t.event)}</p>
+            ${t.place ? `<p class="place">${esc(tPlace(t.place))}</p>` : ""}
+            ${t.links ? `<div class="links">${linkList(t.links)}</div>` : ""}
+          </div>
+        </li>`;
+    renderPubs = () => {
+      const tab = TABS.find(t => t.id === current);
+      if (!tab) return;
+      const items = tab.items();
+      $("pubs").innerHTML = tab.group === "talks" ? items.map(talkItem).join("")
+        : items.slice().sort((a, b) => (tab.id === "selected" ? rank(a) - rank(b) : 0) || b.year - a.year).map(pubItem).join("");
+      const all = S.allPublicationsLink;
+      $("pub-lead").innerHTML = esc(T("lead." + tab.id)) + (tab.group === "papers" && all && all.url
+        ? ` <a href="${esc(all.url)}" target="_blank" rel="noopener">${esc(all.label)} →</a>` : "");
+      document.querySelectorAll("#filters .filter").forEach(b => {
+        const on = b.dataset.t === current; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+      });
+    };
+    $("filters").innerHTML = ["papers", "talks"].map(g => {
+      const tabs = TABS.filter(t => t.group === g);
+      return tabs.length ? `<div class="filter-group" role="group" aria-label="${esc(T("group." + g))}">` +
+        tabs.map(t => `<button class="filter" type="button" data-t="${t.id}">${esc(T("tab." + t.id))}<span class="count">${t.items().length}</span></button>`).join("") + `</div>` : "";
+    }).join("");
+    renderPubs();
+
+    const tl = (arr, show) => arr.map((i, k) => `<li${show && k >= show ? " hidden" : ""}><div class="when">${esc(tWhen(i.when))}</div><p class="what">${esc(i.what)}</p><p class="where">${esc(i.where)}</p></li>`).join("");
+    // a group with `show: N` lists its first N items and a button to reveal the rest
+    const moreBtn = g => g.show && g.items.length > g.show
+      ? `<button class="show-more" type="button" aria-expanded="false" data-show="${g.show}" data-all="${esc(T("more.all", { n: g.items.length }))}" data-less="${esc(T("more.fewer"))}">${esc(T("more.all", { n: g.items.length }))}</button>` : "";
+    const acts = (S.activities || []).filter(a => groupsOf(a).length);
+    if ($("activities")) $("activities").innerHTML = acts.map(a => `<div><h3 class="sub">${esc(a.title)}</h3>` +
+      groupsOf(a).map(g => (g.title ? `<h4 class="subsub">${esc(g.title)}</h4>` : "") + `<ul class="timeline">${tl(g.items, g.show)}</ul>` + moreBtn(g)).join("") + `</div>`).join("");
+
+    if ($("hobby-list")) $("hobby-list").innerHTML = (S.hobbies || []).map(h => `
+      <article class="hobby">
+        ${h.image ? `<img src="${esc(h.image)}" alt="${esc(h.title)}">` : ""}
+        <div class="body">
+          ${!h.image && h.icon ? `<div class="emoji" aria-hidden="true">${esc(h.icon)}</div>` : ""}
+          <h3>${esc(h.title)}</h3>${h.text ? `<p>${esc(h.text)}</p>` : ""}
+        </div>
+      </article>`).join("");
+
+    const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+    $("profiles").innerHTML = Object.entries(S.profiles).filter(([,u]) => u)
+      .map(([k,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${icon}${esc(k)}</a></li>`).join("");
+    // the address is stored as "name [at] domain" in the source (harder for spam bots) and rebuilt here as a clickable link
+    const mail = S.email.replace(/\s*\[at\]\s*/i, "@").replace(/\s*\[dot\]\s*/gi, ".");
+    $("email").innerHTML = `<a href="mailto:${esc(mail)}">${esc(mail)}</a>`;
+    if (S.phone) $("phone").textContent = S.phone; else if ($("phone-wrap")) $("phone-wrap").remove();
+    $("address").innerHTML = esc(S.address).replace(/\n/g, "<br>");
+    $("copy").textContent = `© ${new Date().getFullYear()} ${S.name}`;
+    if (S.backgroundVideo && S.backgroundVideoCredit) $("video-credit").textContent = txt(S.backgroundVideoCredit);
+    const yt = document.querySelector(".bg-video iframe"); if (yt) yt.title = txt(T("video.title"));
+  }
+  render();
+  fetch("data/publications.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && Array.isArray(d.papers)) { AUTO = d; render(); } }).catch(() => {});
+
+  // Language button
+  $("lang").onclick = () => {
+    lang = lang === "fr" ? "en" : "fr";
+    store("lang", lang);
+    // keep the address in step (…/?lang=fr), unless the page is shown inside another page
+    if (window.top === window) try { const u = new URL(location.href); if (lang === "en") u.searchParams.delete("lang"); else u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch (e) {}
+    render();
+  };
 
   // Background video: YouTube on computers, a small file on phones, a still frame for reduced motion or data saving
-  const bv = S.backgroundVideo, box = document.querySelector(".bg-video");
+  const bv = S0.backgroundVideo, box = document.querySelector(".bg-video");
   if (bv && box) {
     const small = matchMedia("(max-width: 760px)").matches;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
@@ -783,7 +1030,7 @@ const SITE = {
       const id = encodeURIComponent(bv.youtube);
       const q = `autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1`;
       // the still frame sits under the player so nothing flashes black while YouTube loads
-      box.innerHTML = poster + `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" title="Background video" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      box.innerHTML = poster + `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" title="${esc(T("video.title"))}" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     }
     else if (!files.length) box.innerHTML = poster;
     else {
@@ -791,13 +1038,11 @@ const SITE = {
         files.map(f => `<source src="${esc(f)}" type="video/${/\.webm(\?|$)|^data:video\/webm/.test(f) ? "webm" : "mp4"}">`).join("") + `</video>`;
       const v = box.querySelector("video"); v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {});
     }
-    if (S.backgroundVideoCredit) $("video-credit").textContent = S.backgroundVideoCredit;
   } else if (box) box.remove();
 
   // Menu & theme
   $("menu-btn").onclick = () => $("menu").classList.toggle("open");
   $("menu").addEventListener("click", e => { if (e.target.tagName === "A") $("menu").classList.remove("open"); });
-  const root = document.documentElement;
   try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch(e){}
   $("theme").onclick = () => {
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
