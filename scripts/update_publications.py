@@ -77,6 +77,13 @@ def author_line(meta):
     return line + (", et al." if count > upto else "")
 
 
+def plain(title):
+    """Titles from INSPIRE can hold LaTeX: 'Photo-$z$', '$z \\sim 1$' -> 'Photo-z', 'z ∼ 1'."""
+    for tex, txt in [(r"\sim", "∼"), (r"\times", "×"), (r"\alpha", "α"), (r"\Lambda", "Λ"), ("--", "–")]:
+        title = title.replace(tex, txt)
+    return re.sub(r"\s+", " ", re.sub(r"[${}]", "", title)).strip()
+
+
 def record(hit):
     m = hit["metadata"]
     names = [a.get("full_name", "") for a in m.get("authors", [])]
@@ -96,7 +103,7 @@ def record(hit):
     types = m.get("document_type", [])
     return {
         "inspire": m.get("control_number"),
-        "title": m["titles"][0]["title"],
+        "title": plain(m["titles"][0]["title"]),
         "authors": author_line(m),
         "year": year,
         "venue": venue,
